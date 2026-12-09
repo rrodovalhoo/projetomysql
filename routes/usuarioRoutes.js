@@ -4,7 +4,7 @@ import {
     adicionar,
     listar,
     buscarPorId,
-    Atualizar
+    atualizar
 } from '../controllers/usuarioController.js';
 
 const rotas = express.Router();

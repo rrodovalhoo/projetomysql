@@ -47,3 +47,22 @@ export const buscarPorId = async(req, res) => {
 
     }
 };
+
+export const atualizar = async(req, res) => {
+    try{
+        const usuario = await Usuario.findByPk(req.params.id);
+        if(!usuario){
+            return res.status(404).json({
+                message: 'Usuario não encontrado'
+            });
+        }
+        await usuario.update(req.body);
+        res.json(usuario);
+        
+    }catch(erro){
+        res.status(500).json({
+            message: 'Erro ao atualizar usuario'
+        });
+
+    }
+};
